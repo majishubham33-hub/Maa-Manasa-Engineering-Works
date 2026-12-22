@@ -1,0 +1,38 @@
+<!doctype html><html lang="bn" data-lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>পণ্য ও পরিষেবা | Maa Manasa Engineering Works</title><meta name="description" content="Gates, grills, shutters, sheds, railings and gas ovens."><link rel="icon" href="assets/icons/favicon.svg"><style>
+:root{--navy:#0b2a4a;--steel:#4a6785;--line:#d5dfea;--mist:#f2f6fa}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Hind Siliguri",system-ui,sans-serif;color:var(--navy);background:#fff}
+html[data-lang=bn] .en,html[data-lang=en] .bn{display:none}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 5%;border-bottom:4px solid var(--navy)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;max-width:75%}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%}a{color:inherit}nav a{text-decoration:none}nav a[aria-current]{border-bottom:3px solid var(--navy)}
+section{padding:36px 5%}h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.25;margin:0 0 12px}h2{line-height:1.3}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);padding:10px 20px;border-radius:4px;font:inherit;text-decoration:none;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.alt{background:#fff;color:var(--navy)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.card div{padding:14px}
+footer{background:var(--navy);color:#fff;padding:28px 5%}#lang{border:1px solid var(--line);background:#fff;color:var(--navy);padding:4px 10px}
+:focus-visible{outline:3px solid #2f80ed}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.card h3{margin:0}
+</style></head><body>
+<header><a class="brand" href="index.html"><img src="assets/logo/logo.svg" alt="" width="40" height="40"><span class="bn">মা মনসা ইঞ্জিনিয়ারিং ওয়ার্কস</span><span class="en">Maa Manasa Engineering Works</span></a><button id="lang" type="button">বাং / EN</button><nav><a href="index.html"><span class="bn">হোম</span><span class="en">Home</span></a><a href="about.html"><span class="bn">আমাদের কথা</span><span class="en">About</span></a><a href="products.html" aria-current=page><span class="bn">পণ্য ও পরিষেবা</span><span class="en">Products</span></a><a href="work.html"><span class="bn">আমাদের কাজ</span><span class="en">Our Work</span></a><a href="contact.html"><span class="bn">যোগাযোগ</span><span class="en">Contact</span></a></nav></header><main><section class=""><h2><span class="bn">পণ্য ও পরিষেবা</span><span class="en">Products & services</span></h2><div class="grid" id="products"></div></section></main>
+<footer><h2><span class="bn">মা মনসা ইঞ্জিনিয়ারিং ওয়ার্কস</span><span class="en">Maa Manasa Engineering Works</span></h2><p><span class="bn">কেশবপুর মোড়, মালিয়াড়া, বাঁকুড়া, পশ্চিমবঙ্গ</span><span class="en">Keshabpur More, Maliyara, Bankura, West Bengal</span><br><span class="bn">সকাল ৯টা – সন্ধ্যা ৬টা</span><span class="en">9:00 AM – 6:00 PM</span><br><a href="https://wa.me/918016567967">WhatsApp: 8016567967</a></p></footer><script>
+const setLang=l=>{document.documentElement.dataset.lang=document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}};
+try{setLang(localStorage.getItem('lang')||'bn')}catch(e){}
+document.getElementById('lang').onclick=()=>setLang(document.documentElement.lang==='bn'?'en':'bn');
+</script>
+<script>
+// নতুন পণ্য: একটি লাইন যোগ করুন। [ছবি, বাংলা নাম, English name, বাংলা বিবরণ, English description]
+const PRODUCTS=[
+['main-gate','মেইন গেট','Main Gate','বাড়ি ও দোকানের মজবুত গেট','Strong gates for homes and shops'],
+['collapsible','কোলাপসিবল গেট','Collapsible Gate','ভাঁজ করা যায়, জায়গা বাঁচায়','Folds aside to save space'],
+['gas-oven','কমার্শিয়াল গ্যাস ওভেন / ভাটি','Commercial Gas Oven','হোটেল ও মিষ্টির দোকানের জন্য','For eateries and sweet shops'],
+['window-grill','জানালার গ্রিল','Window Grill','আপনার জানালার মাপে','Made to your window size'],
+['safety-grill','সেফটি গ্রিল','Safety Grill','বারান্দা ও খোলা অংশের সুরক্ষা','Protects balconies and openings'],
+['shutter','রোলিং শাটার','Rolling Shutter','দোকান ও গুদামের জন্য','For shops and storerooms'],
+['tin-shed','টিন শেড','Tin Shed','কাঠামো সহ শেড তৈরি','Sheds with steel frame'],
+['railing','সিঁড়ির রেলিং','Staircase Railing','নিরাপদ ও সুন্দর রেলিং','Safe, neat railings'],
+['oven-service','ঘরোয়া ওভেন সার্ভিসিং','Domestic Oven Servicing','বাড়ির গ্যাস ওভেন মেরামত','Repair for home gas ovens'],
+['custom','অর্ডারি কাজ','Custom Fabrication','আপনার নকশা অনুযায়ী','Built from your design']];
+const box=document.getElementById('products');
+box.innerHTML=PRODUCTS.slice(0,+box.dataset.limit||99).map(([i,b,e,db,de])=>`<article class="card"><img src="assets/images/${i}.svg" alt="${e} placeholder" loading="lazy"><div><h3><span class="bn">${b}</span><span class="en">${e}</span></h3><p><span class="bn">${db}</span><span class="en">${de}</span></p><a class="btn" href="https://wa.me/918016567967?text=${encodeURIComponent('নমস্কার, আমি '+b+' ('+e+') সম্পর্কে জানতে চাই।')}"><span class="bn">দাম জানুন</span><span class="en">Enquire</span></a></div></article>`).join('');
+</script>
+</body></html>

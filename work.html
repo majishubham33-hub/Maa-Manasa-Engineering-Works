@@ -1,0 +1,31 @@
+<!doctype html><html lang="bn" data-lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>আমাদের কাজ | Maa Manasa Engineering Works</title><meta name="description" content="Work gallery of Maa Manasa Engineering Works."><link rel="icon" href="assets/icons/favicon.svg"><style>
+:root{--navy:#0b2a4a;--steel:#4a6785;--line:#d5dfea;--mist:#f2f6fa}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Hind Siliguri",system-ui,sans-serif;color:var(--navy);background:#fff}
+html[data-lang=bn] .en,html[data-lang=en] .bn{display:none}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 5%;border-bottom:4px solid var(--navy)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;max-width:75%}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%}a{color:inherit}nav a{text-decoration:none}nav a[aria-current]{border-bottom:3px solid var(--navy)}
+section{padding:36px 5%}h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.25;margin:0 0 12px}h2{line-height:1.3}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);padding:10px 20px;border-radius:4px;font:inherit;text-decoration:none;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.alt{background:#fff;color:var(--navy)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.card div{padding:14px}
+footer{background:var(--navy);color:#fff;padding:28px 5%}#lang{border:1px solid var(--line);background:#fff;color:var(--navy);padding:4px 10px}
+:focus-visible{outline:3px solid #2f80ed}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#gallery button.card{padding:0;background:#fff;cursor:zoom-in;font:inherit;color:inherit}dialog{border:0;padding:8px;width:min(900px,95vw)}dialog img{width:100%}
+</style></head><body>
+<header><a class="brand" href="index.html"><img src="assets/logo/logo.svg" alt="" width="40" height="40"><span class="bn">মা মনসা ইঞ্জিনিয়ারিং ওয়ার্কস</span><span class="en">Maa Manasa Engineering Works</span></a><button id="lang" type="button">বাং / EN</button><nav><a href="index.html"><span class="bn">হোম</span><span class="en">Home</span></a><a href="about.html"><span class="bn">আমাদের কথা</span><span class="en">About</span></a><a href="products.html"><span class="bn">পণ্য ও পরিষেবা</span><span class="en">Products</span></a><a href="work.html" aria-current=page><span class="bn">আমাদের কাজ</span><span class="en">Our Work</span></a><a href="contact.html"><span class="bn">যোগাযোগ</span><span class="en">Contact</span></a></nav></header><main><section class=""><h2><span class="bn">আমাদের কাজ</span><span class="en">Our work</span></h2><p><span class="bn">এগুলি নমুনা ছবি। আসল কাজের ছবি শীঘ্রই যোগ হবে।</span><span class="en">These are placeholders. Real work photos are coming.</span></p><div id="filters"></div><div class="grid" id="gallery"></div><dialog id="box"><img alt=""><form method="dialog"><button>✕</button></form></dialog></section></main>
+<footer><h2><span class="bn">মা মনসা ইঞ্জিনিয়ারিং ওয়ার্কস</span><span class="en">Maa Manasa Engineering Works</span></h2><p><span class="bn">কেশবপুর মোড়, মালিয়াড়া, বাঁকুড়া, পশ্চিমবঙ্গ</span><span class="en">Keshabpur More, Maliyara, Bankura, West Bengal</span><br><span class="bn">সকাল ৯টা – সন্ধ্যা ৬টা</span><span class="en">9:00 AM – 6:00 PM</span><br><a href="https://wa.me/918016567967">WhatsApp: 8016567967</a></p></footer><script>
+const setLang=l=>{document.documentElement.dataset.lang=document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}};
+try{setLang(localStorage.getItem('lang')||'bn')}catch(e){}
+document.getElementById('lang').onclick=()=>setLang(document.documentElement.lang==='bn'?'en':'bn');
+</script>
+<script>
+// আসল ছবি: assets/images-এ রাখুন, তারপর [ফাইলের নাম, বিভাগ] যোগ করুন।
+const WORK=[['main-gate.svg','গেট · Gate'],['collapsible.svg','গেট · Gate'],['window-grill.svg','গ্রিল · Grill'],['safety-grill.svg','গ্রিল · Grill'],['shutter.svg','শাটার · Shutter'],['gas-oven.svg','ওভেন · Oven']];
+const g=document.getElementById('gallery'),f=document.getElementById('filters'),d=document.getElementById('box');
+const show=c=>{g.innerHTML=WORK.filter(w=>!c||w[1]===c).map(w=>`<button class="card" data-src="assets/images/${w[0]}"><img src="assets/images/${w[0]}" alt="${w[1]}" loading="lazy"><div>${w[1]}</div></button>`).join('')};
+['',...new Set(WORK.map(w=>w[1]))].forEach(c=>{const b=document.createElement('button');b.className='btn alt';b.textContent=c||'সব · All';b.onclick=()=>show(c);f.append(b)});
+g.onclick=e=>{const c=e.target.closest('[data-src]');if(c){d.querySelector('img').src=c.dataset.src;d.showModal()}};
+show('');
+</script>
+</body></html>
