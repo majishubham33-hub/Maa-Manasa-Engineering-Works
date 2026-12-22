@@ -1,0 +1,1 @@
+.hero{padding:64px 5%;color:#fff;background:repeating-linear-gradient(90deg,transparent 0 46px,#ffffff1c 46px 52px),var(--navy);animation:in .7s}.hero .btn{border-color:#fff;margin-top:6px}@keyframes in{from{opacity:0}}
